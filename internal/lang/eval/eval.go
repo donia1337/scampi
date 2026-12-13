@@ -1425,7 +1425,9 @@ func (ev *Evaluator) callEnv(positional []Value, kwargs map[string]Value, span t
 		def, _ = positional[1].(*StringVal)
 	}
 	if d, ok := kwargs["default"]; ok {
-		def, _ = d.(*StringVal)
+		if s, sok := d.(*StringVal); sok {
+			def = s
+		}
 	}
 	if def != nil {
 		return &StringVal{V: def.V}
